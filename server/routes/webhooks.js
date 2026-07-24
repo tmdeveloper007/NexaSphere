@@ -20,19 +20,11 @@ router.get('/events', protectedActionRateLimiter, adminAuthMiddleware.requireAdm
     sendError(req, res, error.message, 500, 'INTERNAL_ERROR');
   }
 });
-router.get(
-  '/events',
-  protectedActionRateLimiter,
-  adminAuthMiddleware.requireAdmin,
-  async (req, res) => {
-);
 
 router.post('/', validate(createWebhookSchema), protectedActionRateLimiter, adminAuthMiddleware.requireAdmin, async (req, res) => {
   try {
-    const webhook = await webhookService.createWebhook(req.body, req.user);
-    sendSuccess(res, { data: webhook }, 201);
     const webhook = await webhookService.createWebhook(req.body, req.adminSession);
-    res.status(201).json({ success: true, data: webhook });
+    return res.status(201).json({ success: true, data: webhook });
   } catch (error) {
     const status = error.message.includes('HTTPS') || error.message.includes('event') ? 400 : 500;
     sendError(req, res, error.message, status, status === 400 ? 'VALIDATION_ERROR' : 'INTERNAL_ERROR');
@@ -61,10 +53,8 @@ router.get('/:webhookId', protectedActionRateLimiter, adminAuthMiddleware.requir
 
 router.put('/:webhookId', validate(updateWebhookSchema), protectedActionRateLimiter, adminAuthMiddleware.requireAdmin, async (req, res) => {
   try {
-    const webhook = await webhookService.updateWebhook(req.params.webhookId, req.body, req.user);
-    sendSuccess(res, { data: webhook });
     const webhook = await webhookService.updateWebhook(req.params.webhookId, req.body, req.adminSession);
-    res.json({ success: true, data: webhook });
+    return res.json({ success: true, data: webhook });
   } catch (error) {
     const status = error.message.includes('not found')
       ? 404
@@ -128,18 +118,5 @@ router.post('/deliveries/:deliveryId/replay', protectedActionRateLimiter, adminA
     sendError(req, res, error.message, status, status === 404 ? 'NOT_FOUND' : 'VALIDATION_ERROR');
   }
 });
-router.get(
-  '/:webhookId',
-  protectedActionRateLimiter,
-  adminAuthMiddleware.requireAdmin,
-  async (req, res) => {
-);
-router.put(
-router.delete(
-router.post(
-  '/:webhookId/test',
-  '/:webhookId/deliveries',
-  '/:webhookId/stats',
-  '/deliveries/:deliveryId/replay',
 
 export default router;

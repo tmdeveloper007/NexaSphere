@@ -10,23 +10,6 @@ export const getAnnouncements = async (req, res) => {
     console.error(error);
 
     return sendError(req, res, "Failed to fetch announcements", 500, 'INTERNAL_ERROR');
-
-export const getAnnouncements = async (req, res) => {
-  try {
-    const announcements =
-      announcementPriorityService.getAnnouncements();
-
-    return res.json({
-      success: true,
-      announcements,
-    });
-  } catch (error) {
-    console.error(error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Failed to fetch announcements",
-    });
   }
 };
 
@@ -39,20 +22,6 @@ export const createAnnouncement = async (req, res) => {
     console.error(error);
 
     return sendError(req, res, "Failed to create announcement", 500, 'INTERNAL_ERROR');
-    const announcement =
-      announcementPriorityService.createAnnouncement(req.body);
-
-    return res.status(201).json({
-      success: true,
-      announcement,
-    });
-  } catch (error) {
-    console.error(error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Failed to create announcement",
-    });
   }
 };
 
@@ -72,30 +41,6 @@ export const updatePriority = async (req, res) => {
     console.error(error);
 
     return sendError(req, res, "Failed to update priority", 500, 'INTERNAL_ERROR');
-    const announcement =
-      announcementPriorityService.updatePriority(
-        id,
-        priority
-      );
-
-    if (!announcement) {
-      return res.status(404).json({
-        success: false,
-        message: "Announcement not found",
-      });
-    }
-
-    return res.json({
-      success: true,
-      announcement,
-    });
-  } catch (error) {
-    console.error(error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Failed to update priority",
-    });
   }
 };
 
@@ -115,30 +60,6 @@ export const pinAnnouncement = async (req, res) => {
     console.error(error);
 
     return sendError(req, res, "Failed to pin announcement", 500, 'INTERNAL_ERROR');
-    const announcement =
-      announcementPriorityService.pinAnnouncement(
-        id,
-        pinned
-      );
-
-    if (!announcement) {
-      return res.status(404).json({
-        success: false,
-        message: "Announcement not found",
-      });
-    }
-
-    return res.json({
-      success: true,
-      announcement,
-    });
-  } catch (error) {
-    console.error(error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Failed to pin announcement",
-    });
   }
 };
 
@@ -158,30 +79,6 @@ export const markRead = async (req, res) => {
     console.error(error);
 
     return sendError(req, res, "Failed to mark announcement as read", 500, 'INTERNAL_ERROR');
-    const announcement =
-      announcementPriorityService.markAnnouncementRead(
-        id,
-        userId
-      );
-
-    if (!announcement) {
-      return res.status(404).json({
-        success: false,
-        message: "Announcement not found",
-      });
-    }
-
-    return res.json({
-      success: true,
-      announcement,
-    });
-  } catch (error) {
-    console.error(error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Failed to mark announcement as read",
-    });
   }
 };
 
@@ -194,21 +91,5 @@ export const analytics = async (req, res) => {
     console.error(error);
 
     return sendError(req, res, "Failed to fetch analytics", 500, 'INTERNAL_ERROR');
-  }
-};
-    const data =
-      announcementPriorityService.getAnalytics();
-
-    return res.json({
-      success: true,
-      analytics: data,
-    });
-  } catch (error) {
-    console.error(error);
-
-    return res.status(500).json({
-      success: false,
-      message: "Failed to fetch analytics",
-    });
   }
 };

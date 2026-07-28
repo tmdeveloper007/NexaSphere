@@ -63,7 +63,7 @@ export const recommendationService = {
       prisma.userEventInteraction.findMany({ where: { userId }, select: { eventId: true } }),
     ]);
 
-    const interactedEventIds = [...new Set(interactions.map((i) => i.eventId))];
+    const interactedEventIds = [...new Set(interactions.map((i) => String(i.eventId)))];
 
     // Fetch all upcoming/active events (excluding already-interacted ones)
     // NOTE: events are stored via the Supabase / JSON store in this project,

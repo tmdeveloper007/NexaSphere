@@ -423,6 +423,22 @@ export function initializeSocketIO(httpServer) {
     _onConnection(socket);
   });
 
+  // Periodic cleanup of stale joinRoomAttempts entries to prevent unbounded Map growth
+  const CLEANUP_INTERVAL_MS = 5 * 60 * 1000; // every 5 minutes
+  setInterval(() => {
+    const now = Date.now();
+    let cleaned = 0;
+    for (const [socketId, attempts] of joinRoomAttempts) {
+      if (now > attempts.resetAt) {
+        joinRoomAttempts.delete(socketId);
+        cleaned++;
+      }
+    }
+    if (cleaned > 0) {
+      logger.debug('Socket joinRoomAttempts cleanup', { cleaned });
+    }
+  }, CLEANUP_INTERVAL_MS);
+
   liveQaService.setIO(io);
   // Start distributed revocation checks for admin WebSocket clients
   startSocketValidation();
